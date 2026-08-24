@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grão — Torrefação Artesanal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,ital@9..144,300..900,0;9..144,300..900,1&family=Work+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #1a120c;
+    --bg-panel: #241809;
+    --bg-panel-2: #2c1d10;
+    --line: #4a3620;
+    --line-soft: rgba(212,163,64,0.14);
+    --parchment: #f2e8d7;
+    --muted: #b6a488;
+    --muted-2: #8a7860;
+    --gold: #d4a340;
+    --gold-dim: #a9822f;
+    --cherry: #b7402a;
+    --cherry-dark: #7c2a1b;
+    --display: 'Fraunces', serif;
+    --body: 'Work Sans', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+    --maxw: 1180px;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--parchment);
+    font-family:var(--body);
+    font-weight:400;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{max-width:100%; display:block;}
+  a{color:inherit; text-decoration:none;}
+  ul{list-style:none;}
+  section{position:relative;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 clamp(20px,5vw,48px);}
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--gold);
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px; height:1px;
+    background:var(--gold);
+    display:inline-block;
+  }
+  h1,h2,h3{font-family:var(--display); font-weight:600; color:var(--parchment); letter-spacing:-0.01em;}
+  .btn{
+    font-family:var(--mono);
+    font-size:13px;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    padding:14px 26px;
+    border-radius:2px;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    cursor:pointer;
+    border:1px solid transparent;
+    transition:transform .25s ease, background .25s ease, border-color .25s ease, color .25s ease;
+  }
+  .btn-solid{background:var(--gold); color:#1a120c;}
+  .btn-solid:hover{transform:translateY(-2px); background:#e4b458;}
+  .btn-outline{border-color:var(--line); color:var(--parchment);}
+  .btn-outline:hover{border-color:var(--gold); color:var(--gold); transform:translateY(-2px);}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(26,18,12,0.82);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line-soft);
+  }
+  nav{
+    max-width:var(--maxw); margin:0 auto;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px clamp(20px,5vw,48px);
+  }
+  .logo{
+    font-family:var(--display); font-weight:700; font-size:22px;
+    letter-spacing:.02em; color:var(--parchment);
+    display:flex; align-items:baseline; gap:6px;
+  }
+  .logo span{color:var(--gold); font-style:italic; font-weight:500; font-size:13px; font-family:var(--mono); letter-spacing:.08em;}
+  .nav-links{display:flex; align-items:center; gap:38px;}
+  .nav-links a{
+    font-size:14px; color:var(--muted); position:relative; padding:4px 0;
+    transition:color .2s ease;
+  }
+  .nav-links a:hover{color:var(--parchment);}
+  .nav-links a::after{
+    content:""; position:absolute; left:0; bottom:0; height:1px; width:0;
+    background:var(--gold); transition:width .25s ease;
+  }
+  .nav-links a:hover::after{width:100%;}
+  .nav-cta{display:flex; align-items:center; gap:24px;}
+  .hamburger{display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none; padding:6px;}
+  .hamburger span{width:22px; height:1.5px; background:var(--parchment); display:block;}
+  .mobile-panel{
+    display:none; flex-direction:column; gap:0;
+    background:var(--bg-panel); border-top:1px solid var(--line-soft);
+  }
+  .mobile-panel a{
+    padding:16px clamp(20px,5vw,48px); border-bottom:1px solid var(--line-soft);
+    font-size:15px; color:var(--muted);
+  }
+  .mobile-panel.open{display:flex;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:168px 0 90px;
+    position:relative;
+    overflow:hidden;
+    border-bottom:1px solid var(--line-soft);
+  }
+  .topo{
+    position:absolute; inset:0; width:100%; height:100%;
+    opacity:.55; pointer-events:none;
+  }
+  .topo path{ animation: drift 34s ease-in-out infinite alternate; }
+  .topo path:nth-child(2){ animation-delay:-6s; }
+  .topo path:nth-child(3){ animation-delay:-14s; }
+  .topo path:nth-child(4){ animation-delay:-20s; }
+  @keyframes drift{
+    0%{ transform:translateY(0px); }
+    100%{ transform:translateY(14px); }
+  }
+  .hero-grid{
+    position:relative; z-index:2;
+    display:grid; grid-template-columns:1.3fr .7fr; gap:60px; align-items:end;
+  }
+  .hero h1{
+    font-size:clamp(42px,6.4vw,84px);
+    line-height:.98;
+    margin-top:22px;
+    max-width:11ch;
+  }
+  .hero h1 em{ color:var(--gold); font-style:italic; font-weight:500; }
+  .hero-sub{
+    color:var(--muted); font-size:16.5px; max-width:46ch;
+    margin-top:24px; line-height:1.7;
+  }
+  .hero-actions{display:flex; gap:16px; margin-top:38px; flex-wrap:wrap;}
+  .altitude-panel{
+    font-family:var(--mono); font-size:12px; color:var(--muted-2);
+    border-left:1px solid var(--line); padding-left:26px;
+    display:flex; flex-direction:column; gap:14px;
+  }
+  .altitude-row{display:flex; justify-content:space-between; gap:14px; align-items:center;}
+  .altitude-row b{color:var(--gold); font-weight:500; font-size:13px;}
+  .altitude-bar{flex:1; height:1px; background:var(--line); position:relative; margin:0 10px;}
+  .altitude-bar::after{
+    content:""; position:absolute; top:-2px; width:5px; height:5px;
+    border-radius:50%; background:var(--gold);
+  }
+
+  /* ---------- SECTION HEADS ---------- */
+  .section{padding:110px 0;}
+  .section-head{
+    display:flex; justify-content:space-between; align-items:flex-end; gap:30px;
+    margin-bottom:60px; flex-wrap:wrap;
+  }
+  .section-head h2{font-size:clamp(30px,4vw,46px); margin-top:16px; max-width:14ch;}
+  .section-head p{color:var(--muted); max-width:38ch; font-size:15px; line-height:1.7;}
+
+  /* ---------- ORIGEM ---------- */
+  .origem{background:var(--bg-panel); border-bottom:1px solid var(--line-soft);}
+  .farms{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line-soft); border:1px solid var(--line-soft);}
+  .farm{
+    background:var(--bg-panel); padding:34px 30px;
+    display:flex; flex-direction:column; gap:18px;
+    transition:background .3s ease;
+  }
+  .farm:hover{background:var(--bg-panel-2);}
+  .farm-alt{
+    font-family:var(--mono); font-size:34px; color:var(--gold); font-weight:500;
+    display:flex; align-items:baseline; gap:6px;
+  }
+  .farm-alt small{font-size:13px; color:var(--muted-2);}
+  .farm h3{font-size:19px; font-weight:600;}
+  .farm-region{font-family:var(--mono); font-size:11.5px; color:var(--muted-2); text-transform:uppercase; letter-spacing:.06em;}
+  .farm-notes{display:flex; flex-wrap:wrap; gap:8px; margin-top:auto;}
+  .farm-notes span{
+    font-family:var(--mono); font-size:11px; color:var(--parchment);
+    border:1px solid var(--line); padding:5px 10px; border-radius:20px;
+  }
+
+  /* ---------- ROAST SCALE (signature) ---------- */
+  .roast-scale{display:flex; align-items:center; gap:10px;}
+  .roast-track{
+    position:relative; flex:1; height:5px; border-radius:3px;
+    background:linear-gradient(90deg,#e7cf9e,#cf9d5e,#a5652f,#6b3b1f,#3a2011);
+  }
+  .roast-marker{
+    position:absolute; top:50%; width:9px; height:9px; border-radius:50%;
+    background:var(--parchment); border:2px solid var(--bg);
+    transform:translate(-50%,-50%);
+    box-shadow:0 0 0 1px var(--gold);
+  }
+  .roast-label{font-family:var(--mono); font-size:10.5px; color:var(--muted-2); white-space:nowrap;}
+
+  /* ---------- MENU ---------- */
+  .menu-tabs{display:flex; gap:10px; flex-wrap:wrap;}
+  .tab{
+    font-family:var(--mono); font-size:12.5px; text-transform:uppercase; letter-spacing:.05em;
+    padding:10px 18px; border:1px solid var(--line); border-radius:20px; cursor:pointer;
+    color:var(--muted); background:transparent; transition:all .2s ease;
+  }
+  .tab:hover{color:var(--parchment); border-color:var(--gold-dim);}
+  .tab.active{background:var(--gold); border-color:var(--gold); color:#1a120c;}
+
+  .menu-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:1px;
+    background:var(--line-soft); border:1px solid var(--line-soft); margin-top:44px;
+  }
+  .item{
+    background:var(--bg); padding:30px 28px; display:flex; flex-direction:column; gap:16px;
+    opacity:0; transform:translateY(16px); transition:opacity .5s ease, transform .5s ease, background .3s ease;
+  }
+  .item.show{opacity:1; transform:translateY(0);}
+  .item:hover{background:var(--bg-panel);}
+  .item-top{display:flex; justify-content:space-between; gap:14px; align-items:flex-start;}
+  .item h4{font-family:var(--display); font-size:19px; font-weight:600; max-width:18ch;}
+  .price{font-family:var(--mono); font-size:15px; color:var(--gold); white-space:nowrap;}
+  .item p{font-size:13.5px; color:var(--muted); line-height:1.6;}
+  .item-tag{font-family:var(--mono); font-size:10.5px; color:var(--muted-2); text-transform:uppercase; letter-spacing:.06em;}
+
+  /* ---------- VISIT ---------- */
+  .visit{background:var(--bg-panel); border-top:1px solid var(--line-soft); border-bottom:1px solid var(--line-soft);}
+  .visit-grid{display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center;}
+  .visit-info dl{display:grid; grid-template-columns:auto 1fr; gap:16px 24px; margin-top:30px;}
+  .visit-info dt{font-family:var(--mono); font-size:11.5px; text-transform:uppercase; letter-spacing:.06em; color:var(--gold); padding-top:2px;}
+  .visit-info dd{font-size:15px; color:var(--parchment); line-height:1.6;}
+  .map-box{
+    aspect-ratio:4/3; border:1px solid var(--line); position:relative; overflow:hidden;
+    background:radial-gradient(circle at 30% 30%, rgba(212,163,64,0.12), transparent 60%), var(--bg-panel-2);
+  }
+  .map-box svg{position:absolute; inset:0; width:100%; height:100%; opacity:.5;}
+  .map-pin{
+    position:absolute; top:48%; left:52%; width:14px; height:14px; border-radius:50% 50% 50% 0;
+    background:var(--cherry); transform:translate(-50%,-100%) rotate(-45deg);
+    box-shadow:0 0 0 6px rgba(183,64,42,0.18);
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{padding:60px 0 34px;}
+  .foot-grid{
+    display:flex; justify-content:space-between; align-items:flex-start; gap:30px; flex-wrap:wrap;
+    padding-bottom:34px; border-bottom:1px solid var(--line-soft);
+  }
+  .foot-links{display:flex; gap:34px; flex-wrap:wrap;}
+  .foot-links a{font-size:13.5px; color:var(--muted);}
+  .foot-links a:hover{color:var(--gold);}
+  .foot-bottom{
+    display:flex; justify-content:space-between; padding-top:26px; flex-wrap:wrap; gap:10px;
+    font-family:var(--mono); font-size:11.5px; color:var(--muted-2);
+  }
+
+  .reveal{opacity:0; transform:translateY(20px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.show{opacity:1; transform:translateY(0);}
+
+  @media (max-width:880px){
+    .nav-links, .nav-cta .btn-outline{display:none;}
+    .hamburger{display:flex;}
+    .hero-grid{grid-template-columns:1fr; gap:40px;}
+    .altitude-panel{border-left:none; border-top:1px solid var(--line); padding-left:0; padding-top:24px; flex-direction:row; flex-wrap:wrap;}
+    .farms{grid-template-columns:1fr;}
+    .menu-grid{grid-template-columns:1fr;}
+    .visit-grid{grid-template-columns:1fr;}
+    .section{padding:80px 0;}
+  }
+  @media (max-width:520px){
+    .hero{padding:150px 0 70px;}
+    .altitude-panel{flex-direction:column; gap:16px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo">GRÃO <span>torra lenta</span></div>
+    <ul class="nav-links">
+      <li><a href="#origem">Origem</a></li>
+      <li><a href="#cardapio">Cardápio</a></li>
+      <li><a href="#visite">Visite-nos</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="#cardapio" class="btn btn-outline">Ver cardápio</a>
+      <button class="hamburger" id="hamburger" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="mobile-panel" id="mobilePanel">
+    <a href="#origem">Origem</a>
+    <a href="#cardapio">Cardápio</a>
+    <a href="#visite">Visite-nos</a>
+  </div>
+</header>
+
+<section class="hero">
+  <svg class="topo" viewBox="0 0 1400 700" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <path d="M-100,560 C150,480 320,620 560,520 C800,420 950,560 1200,470 C1350,420 1450,480 1550,440" fill="none" stroke="#4a3620" stroke-width="1"/>
+    <path d="M-100,480 C180,420 380,520 600,440 C820,360 1000,460 1250,380 C1400,340 1480,390 1580,360" fill="none" stroke="#d4a340" stroke-width="1" opacity="0.35"/>
+    <path d="M-100,400 C200,340 400,430 650,360 C880,300 1050,380 1300,300 C1420,270 1480,300 1580,280" fill="none" stroke="#4a3620" stroke-width="1"/>
+    <path d="M-100,320 C220,270 420,340 680,280 C900,230 1080,300 1330,230 C1440,205 1490,220 1580,200" fill="none" stroke="#d4a340" stroke-width="1" opacity="0.22"/>
+  </svg>
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Torrefação artesanal — Fortaleza, CE</p>
+      <h1>Do grão à<br><em>xícara</em>, sem pressa.</h1>
+      <p class="hero-sub">Torramos em pequenos lotes cafés especiais de fazendas brasileiras selecionadas por altitude e terroir. Cada saco traz a origem, a altitude e a nota de xícara — como manda o bom senso de quem gosta de café de verdade.</p>
+      <div class="hero-actions">
+        <a href="#cardapio" class="btn btn-solid">Ver cardápio</a>
+        <a href="#origem" class="btn btn-outline">Conhecer a origem</a>
+      </div>
+    </div>
+    <div class="altitude-panel">
+      <div class="altitude-row"><span>Cerrado Mineiro</span><span class="altitude-bar"></span><b>1100m</b></div>
+      <div class="altitude-row"><span>Chapada Diamantina</span><span class="altitude-bar"></span><b>1300m</b></div>
+      <div class="altitude-row"><span>Mantiqueira de Minas</span><span class="altitude-bar"></span><b>1450m</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="origem section" id="origem">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <p class="eyebrow">Nossa origem</p>
+        <h2>Três fazendas, três altitudes, três xícaras diferentes.</h2>
+      </div>
+      <p>A altitude muda tudo: o amadurecimento é mais lento, o grão fica mais denso e a doçura se concentra. É por isso que compramos direto de produtores em três regiões do Brasil.</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="farms reveal">
+      <div class="farm">
+        <div class="farm-alt">1100<small>m · Cerrado Mineiro, MG</small></div>
+        <h3>Fazenda Vista Alta</h3>
+        <p class="farm-region">Processo natural · Talhão único</p>
+        <div class="farm-notes">
+          <span>chocolate</span><span>caramelo</span><span>castanhas</span>
+        </div>
+      </div>
+      <div class="farm">
+        <div class="farm-alt">1300<small>m · Chapada Diamantina, BA</small></div>
+        <h3>Sítio Serra do Sincorá</h3>
+        <p class="farm-region">Processo lavado · Colheita manual</p>
+        <div class="farm-notes">
+          <span>floral</span><span>cítrico</span><span>chá preto</span>
+        </div>
+      </div>
+      <div class="farm">
+        <div class="farm-alt">1450<small>m · Mantiqueira de Minas, MG</small></div>
+        <h3>Fazenda Pico do Itapeva</h3>
+        <p class="farm-region">Processo cereja descascado</p>
+        <div class="farm-notes">
+          <span>frutas vermelhas</span><span>mel</span><span>especiarias</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="cardapio">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <p class="eyebrow">Cardápio</p>
+        <h2>Feito na hora, do jeito que você pedir.</h2>
+      </div>
+      <p>Cafés, doces e salgados preparados todos os dias na nossa cozinha. A barrinha ao lado de cada café mostra o ponto da torra.</p>
+    </div>
+    <div class="menu-tabs reveal">
+      <button class="tab active" data-filter="todos">Todos</button>
+      <button class="tab" data-filter="cafes">Cafés</button>
+      <button class="tab" data-filter="doces">Doces</button>
+      <button class="tab" data-filter="salgados">Salgados</button>
+    </div>
+
+    <div class="menu-grid" id="menuGrid">
+
+      <div class="item" data-cat="cafes">
+        <div class="item-top"><h4>Espresso Clássico</h4><span class="price">R$ 8</span></div>
+        <p>Blend autoral de torra média-escura, encorpado e com final amanteigado.</p>
+        <div class="roast-scale"><span class="roast-label">claro</span><div class="roast-track"><span class="roast-marker" style="left:72%"></span></div><span class="roast-label">escuro</span></div>
+        <span class="item-tag">Blend da casa</span>
+      </div>
+
+      <div class="item" data-cat="cafes">
+        <div class="item-top"><h4>Cortado</h4><span class="price">R$ 10</span></div>
+        <p>Espresso duplo com um véu de leite vaporizado, curto e intenso.</p>
+        <div class="roast-scale"><span class="roast-label">claro</span><div class="roast-track"><span class="roast-marker" style="left:72%"></span></div><span class="roast-label">escuro</span></div>
+        <span class="item-tag">Blend da casa</span>
+      </div>
+
+      <div class="item" data-cat="cafes">
+        <div class="item-top"><h4>Flat White</h4><span class="price">R$ 12</span></div>
+        <p>Duplo espresso e microespuma de leite, textura sedosa do início ao fim.</p>
+        <div class="roast-scale"><span class="roast-label">claro</span><div class="roast-track"><span class="roast-marker" style="left:72%"></span></div><span class="roast-label">escuro</span></div>
+        <span class="item-tag">Blend da casa</span>
+      </div>
+
+      <div class="item" data-cat="cafes">
+        <div class="item-top"><h4>V60 · Chapada Diamantina</h4><span class="price">R$ 16</span></div>
+        <p>Método filtrado, xícara limpa com notas florais e cítricas.</p>
+        <div class="roast-scale"><span class="roast-label">claro</span><div class="roast-track"><span class="roast-marker" style="left:28%"></span></div><span class="roast-label">escuro</span></div>
+        <span class="item-tag">Origem única · 1300m</span>
+      </div>
+
+      <div class="item" data-cat="cafes">
+        <div class="item-top"><h4>Prensa Francesa · Cerrado Mineiro</h4><span class="price">R$ 15</span></div>
+        <p>Corpo encorpado, notas de chocolate, https://barbearia-tau-bice.vercel.app/caramelo e castanhas.</p>
+        <div class="roast-scale"><span class="roast-label">claro</span><div class="roast-track"><span class="roast-marker" style="left:45%"></span></div><span class="roast-label">escuro</span></div>
+        <span class="item-tag">Origem única · 1100m</span>
+      </div>
+
+      <div class="item" data-cat="cafes">
+        <div class="item-top"><h4>Cold Brew · Mantiqueira</h4><span class="price">R$ 14</span></div>
+        <p>Infusão a frio por 16 horas, doçura natural de frutas vermelhas e mel.</p>
+        <div class="roast-scale"><span class="roast-label">claro</span><div class="roast-track"><span class="roast-marker" style="left:35%"></span></div><span class="roast-label">escuro</span></div>
+        <span class="item-tag">Origem única · 1450m</span>
+      </div>
+
+      <div class="item" data-cat="doces">
+        <div class="item-top"><h4>Bolo de fubá com goiabada</h4><span class="price">R$ 9</span></div>
+        <p>Fatia generosa, macia por dentro, com goiabada cremosa artesanal.</p>
+        <span class="item-tag">Feito no dia</span>
+      </div>
+
+      <div class="item" data-cat="doces">
+        <div class="item-top"><h4>Croissant de doce de leite</h4><span class="price">R$ 11</span></div>
+        <p>Massa folhada amanteigada recheada com doce de leite argentino.</p>
+        <span class="item-tag">Feito no dia</span>
+      </div>
+
+      <div class="item" data-cat="doces">
+        <div class="item-top"><h4>Torta de cacau 70%</h4><span class="price">R$ 13</span></div>
+        <p>Base crocante, ganache intensa de cacau, quase sem açúcar.</p>
+        <span class="item-tag">Feito no dia</span>
+      </div>
+
+      <div class="item" data-cat="doces">
+        <div class="item-top"><h4>Brigadeiro gourmet</h4><span class="price">R$ 5</span></div>
+        <p>Unidade, chocolate 60%, granulado belga crocante.</p>
+        <span class="item-tag">Feito no dia</span>
+      </div>
+
+      <div class="item" data-cat="salgados">
+        <div class="item-top"><h4>Pão de queijo</h4><span class="price">R$ 7</span></div>
+        <p>Casquinha crocante, massa filante, receita de família mineira.</p>
+        <span class="item-tag">Porção · 3 un.</span>
+      </div>
+
+      <div class="item" data-cat="salgados">
+        <div class="item-top"><h4>Coxinha de frango</h4><span class="price">R$ 9</span></div>
+        <p>Massa lisa, recheio cremoso, frita na hora do pedido.</p>
+        <span class="item-tag">Feito na hora</span>
+      </div>
+
+      <div class="item" data-cat="salgados">
+        <div class="item-top"><h4>Torrada de abacate com ovo</h4><span class="price">R$ 15</span></div>
+        <p>Pão de fermentação natural, abacate amassado, ovo poché e limão.</p>
+        <span class="item-tag">Feito na hora</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="visit section" id="visite">
+  <div class="wrap visit-grid">
+    <div class="visit-info reveal">
+      <p class="eyebrow">Visite-nos</p>
+      <h2>Um cantinho quieto na Aldeota.</h2>
+      <dl>
+        <dt>Endereço</dt>
+        <dd>Rua dos Cajueiros, 482 — Aldeota, Fortaleza · CE</dd>
+        <dt>Horário</dt>
+        <dd>Seg – Sex, 7h às 19h<br>Sáb – Dom, 8h às 18h</dd>
+        <dt>Instagram</dt>
+        <dd>@grao.cafe</dd>
+        <dt>Contato</dt>
+        <dd>(85) 3222-0198</dd>
+      </dl>
+    </div>
+    <div class="map-box reveal">
+      <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,220 C80,200 140,240 220,210 C300,180 340,210 400,190" fill="none" stroke="#d4a340" stroke-width="1"/>
+        <path d="M0,150 C90,130 160,170 240,140 C320,110 360,140 400,120" fill="none" stroke="#4a3620" stroke-width="1"/>
+        <path d="M0,90 L400,90" stroke="#4a3620" stroke-width="1" opacity="0.4"/>
+        <path d="M120,0 L120,300" stroke="#4a3620" stroke-width="1" opacity="0.4"/>
+      </svg>
+      <div class="map-pin"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="logo">GRÃO <span>torra lenta</span></div>
+      <ul class="foot-links">
+        <li><a href="#origem">Origem</a></li>
+        <li><a href="#cardapio">Cardápio</a></li>
+        <li><a href="#visite">Visite-nos</a></li>
+        <li><a href="#">Instagram</a></li>
+      </ul>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Grão Torrefação. Fortaleza, CE.</span>
+      <span>Café especial de origem brasileira.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile nav toggle
+  const hamburger = document.getElementById('hamburger');
+  const mobilePanel = document.getElementById('mobilePanel');
+  hamburger.addEventListener('click', () => {
+    mobilePanel.classList.toggle('open');
+  });
+  mobilePanel.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => mobilePanel.classList.remove('open'));
+  });
+
+  // Menu filter tabs
+  const tabs = document.querySelectorAll('.tab');
+  const items = document.querySelectorAll('.item');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const filter = tab.dataset.filter;
+      items.forEach(item => {
+        const match = filter === 'todos' || item.dataset.cat === filter;
+        item.style.display = match ? 'flex' : 'none';
+      });
+    });
+  });
+
+  // Scroll reveal
+  const revealTargets = document.querySelectorAll('.reveal, .item');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('show');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealTargets.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
